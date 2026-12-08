@@ -1,0 +1,383 @@
+* {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at top, #f9f5e9, #e4eef0 65%, #c9dde4);
+            font: 17px/1.5 system-ui, sans-serif;
+            color: #314b4c;
+            min-height: 100vh
+        }
+
+        main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 24px
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 46px);
+            line-height: 1.1;
+            margin: 0;
+            color: #315b50;
+            letter-spacing: -1.5px
+        }
+
+        h2 {
+            line-height: 1.2;
+            margin: 0 0 14px
+        }
+
+        p {
+            margin: 8px 0 16px
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #98724a;
+            text-transform: uppercase
+        }
+
+        .panel {
+            background: #fffaf0;
+            border: 1px solid #d6d9cd;
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: 0 12px 35px #294b5010
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 22px;
+            align-items: center;
+            margin-top: 24px
+        }
+
+        .scene {
+            position: relative;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(145deg, #d9e8e9, #f9f1e4);
+            border-radius: 30px;
+            border: 1px solid #fff
+        }
+
+        .scene svg {
+            display: block;
+            width: 100%;
+            max-height: 560px;
+            margin: auto
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e6eee2;
+            border-radius: 50px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        button {
+            font: inherit;
+            font-weight: 750;
+            border: 0;
+            border-radius: 15px;
+            padding: 12px 20px;
+            cursor: pointer;
+            background: #426e5f;
+            color: white;
+            transition: transform .15s, background .15s
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #31584e
+        }
+
+        button:focus-visible {
+            outline: 3px solid #d6a64b;
+            outline-offset: 3px
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: .65
+        }
+
+        .secondary {
+            background: #efe8d8;
+            color: #5a6256;
+            border: 1px solid #d8d0be
+        }
+
+        .secondary:hover:not(:disabled) {
+            background: #e5ddcb
+        }
+
+        .choices {
+            display: grid;
+            gap: 10px;
+            margin: 18px 0
+        }
+
+        .choice {
+            background: white;
+            color: #314b4c;
+            border: 2px solid #e0dfd3;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .choice:hover:not(:disabled) {
+            background: #e9f1e7;
+            color: #314b4c
+        }
+
+        .choice.correct {
+            background: #dcebd8;
+            border-color: #76a47f;
+            opacity: 1
+        }
+
+        .choice.wrong {
+            background: #f8e3dd;
+            border-color: #d89a8d;
+            color: #844c43
+        }
+
+        .choice span {
+            font-size: 12px;
+            border: 1px solid #d6d8ce;
+            border-radius: 9px;
+            padding: 3px 8px;
+            flex-shrink: 0
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: #e3e1d6;
+            overflow: hidden;
+            margin: 12px 0 20px
+        }
+
+        .progress div {
+            height: 100%;
+            background: #79a589;
+            transition: width .5s
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .feedback {
+            min-height: 60px;
+            font-size: 15px;
+            margin-top: 12px
+        }
+
+        .good {
+            color: #34664c
+        }
+
+        .bad {
+            color: #934c40
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .reveal {
+            animation: appear .65s cubic-bezier(.2, .8, .2, 1.3) both;
+            transform-box: fill-box;
+            transform-origin: center
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(.3)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .flake {
+            animation: fall var(--dur) linear infinite;
+            animation-delay: var(--delay)
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-330px)
+            }
+
+            to {
+                transform: translateY(340px)
+            }
+        }
+
+        footer {
+            text-align: right;
+            font-size: 13px;
+            color: #627b78;
+            padding: 15px 0
+        }
+
+        .reward {
+            color: #97703a;
+            font-weight: 700
+        }
+
+        .prompt {
+            font-size: clamp(20px, 3vw, 27px);
+            font-weight: 750;
+            line-height: 1.35
+        }
+
+        .note {
+            font-size: 14px;
+            color: #62736e
+        }
+
+        .sound {
+            padding: 9px 13px;
+            font-size: 14px
+        }
+
+        @media(max-width:760px) {
+            main {
+                padding: 14px
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-top: 14px
+            }
+
+            .scene svg {
+                max-height: 360px
+            }
+
+            .panel {
+                padding: 18px
+            }
+
+            .scene {
+                padding: 4px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                transition: none !important
+            }
+
+            .flake {
+                animation: none !important
+            }
+        }
+
+
+/* Snow is decorative only and never blocks game controls. */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+  contain: strict;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12vh;
+  left: var(--snow-left);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: var(--snow-opacity);
+  text-shadow: 0 0 7px #ffffff, 0 0 15px #c8e8f2;
+  user-select: none;
+  animation: snowfall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(var(--snow-drift), 52vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--snow-drift) * -0.35), 115vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 690px) {
+  .scene {
+    border-radius: 23px;
+  }
+
+  .panel {
+    box-shadow: 0 5px 15px #6c583012;
+  }
+
+  .snowflake {
+    text-shadow: 0 0 5px #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big {
+    animation: none;
+  }
+
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
+        
+        
